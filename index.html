@@ -1,209 +1,571 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>游戏收集箱 · Game Shelf</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第五人格 · 本命角色猜心机</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{
-    min-height:100vh;background:radial-gradient(circle at 50% 0%,#122a52,#060912 65%);
-    color:#e8f2ff;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-    padding:clamp(20px,5vw,64px);
+  :root {
+    --bg: #17120e;
+    --card: #f3e8d2;
+    --card-dark: #251d17;
+    --ink: #2b2118;
+    --muted: #6e5c4b;
+    --gold: #b88b4a;
+    --red: #8c2620;
+    --red-hover: #a62f28;
+    --green: #2c5e3b;
+    --green-hover: #367349;
+    --border: #c9b28d;
   }
-  .wrap{max-width:1080px;margin:0 auto}
-  header{margin-bottom:34px}
-  h1{font-size:clamp(26px,4vw,40px);letter-spacing:.06em;
-     background:linear-gradient(90deg,#8be9ff,#b39dff 60%,#ff9ad2);
-     -webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
-  .sub{margin-top:10px;color:#8fa7c8;font-size:14px;letter-spacing:.04em}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:28px;align-items:start}
-  .cell{display:flex;flex-direction:column;gap:10px}
-  a.card{
-    display:block;text-decoration:none;color:inherit;border-radius:16px;overflow:hidden;
-    background:rgba(18,30,52,.72);border:1px solid rgba(120,180,255,.18);
-    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at top, #2c2119 0%, var(--bg) 70%);
+    color: var(--ink);
+    font-family: "Georgia", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
   }
-  a.card:hover{transform:translateY(-4px);border-color:rgba(140,220,255,.55);
-    box-shadow:0 14px 40px rgba(60,150,255,.18)}
-  .cover{aspect-ratio:16/10;background:#0b1424 center/cover no-repeat;position:relative}
-  .cover::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(6,10,20,0) 40%,rgba(6,10,20,.75))}
-  .meta{padding:14px 16px 18px}
-  .meta b{font-size:16px;letter-spacing:.04em}
-  .meta p{margin-top:6px;font-size:12.5px;line-height:1.6;color:#93a9c8}
-  .tag{display:inline-block;margin-top:10px;font-size:11px;padding:3px 9px;border-radius:999px;
-    border:1px solid rgba(140,220,255,.35);color:#a9dcff;background:rgba(120,200,255,.08)}
-
-  /* ---- 版本更新折叠栏（外层 = 最新版，内层 = 每个小版本） ---- */
-  details.changelog{
-    border:1px solid rgba(120,180,255,.18);border-radius:14px;overflow:hidden;
-    background:rgba(12,22,40,.66);transition:border-color .18s ease;
+  .container {
+    width: 100%;
+    max-width: 560px;
+    background: var(--card);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 0 30px rgba(139,105,60,0.18);
+    padding: 28px 24px;
+    position: relative;
   }
-  details.changelog[open]{border-color:rgba(140,220,255,.45)}
-  details.changelog > summary{
-    cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;
-    padding:11px 14px;font-size:13px;font-weight:600;color:#bfe8ff;letter-spacing:.04em;
+  .header {
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
   }
-  details.changelog > summary::-webkit-details-marker{display:none}
-  .ver{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
-    background:rgba(120,200,255,.14);border:1px solid rgba(140,220,255,.38);color:#d6efff}
-  .chev{margin-left:auto;font-size:11px;color:#7fa8d8;transition:transform .2s ease}
-  details[open] > summary .chev{transform:rotate(180deg)}
-  .body{padding:0 12px 12px}
-
-  details.sub{
-    margin-top:8px;border:1px solid rgba(120,180,255,.14);border-radius:11px;
-    background:rgba(8,14,26,.55);overflow:hidden;
+  .header h1 {
+    font-size: 1.55rem;
+    color: var(--red);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
   }
-  details.sub > summary{
-    cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;
-    padding:9px 12px;font-size:12.5px;color:#bcd6f2;
+  .header p {
+    font-size: 0.9rem;
+    color: var(--muted);
   }
-  details.sub > summary::-webkit-details-marker{display:none}
-  details.sub[open]{border-color:rgba(140,220,255,.34)}
-  .vb{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;
-    background:rgba(120,200,255,.12);border:1px solid rgba(140,220,255,.3);color:#cfe9ff}
-  .latest{font-size:10.5px;color:#8be9ff;letter-spacing:.08em}
-  .notes{padding:0 12px 12px;font-size:12px;line-height:1.8;color:#93a9c8}
-  .notes .grp{margin-top:8px;color:#cfe0f6;font-size:11.5px;letter-spacing:.06em;opacity:.85}
-  .notes ul{margin:4px 0 0 2px;list-style:none}
-  .notes li{position:relative;padding-left:13px}
-  .notes li::before{content:"-";position:absolute;left:0;color:#5f88b8}
-  .notes em{font-style:normal;color:#8be9ff}
-
-  .empty{margin-top:28px;padding:28px;border-radius:16px;text-align:center;color:#7f96b8;
-    border:1px dashed rgba(120,180,255,.25);font-size:13px}
-  footer{margin-top:44px;color:#5f7391;font-size:12px;line-height:1.9}
-  footer code{color:#9ec6ff;background:rgba(120,180,255,.08);padding:1px 6px;border-radius:5px}
+  .badge {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    font-weight: bold;
+  }
+  .badge-gold {
+    background: #8a6429;
+  }
+  .progress-wrap {
+    margin-bottom: 18px;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: #dfd0b4;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--red));
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .question-box {
+    background: rgba(255,255,255,0.55);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 18px;
+    text-align: center;
+    margin-bottom: 20px;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .question-text {
+    font-size: 1.25rem;
+    font-weight: bold;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s, background 0.2s;
+    font-family: inherit;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-yes { background: var(--green); color: #fff; }
+  .btn-yes:hover { background: var(--green-hover); }
+  .btn-no { background: var(--red); color: #fff; }
+  .btn-no:hover { background: var(--red-hover); }
+  .btn-unsure {
+    width: 100%;
+    background: #d8c7a8;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .btn-unsure:hover { background: #cbb793; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+  .btn-secondary:hover { background: rgba(0,0,0,0.05); color: var(--ink); }
+  .btn-primary {
+    width: 100%;
+    background: var(--red);
+    color: #fff;
+    padding: 15px;
+    font-size: 1.1rem;
+  }
+  .btn-primary:hover { background: var(--red-hover); }
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .toolbar .btn { flex: 1; }
+  .pool-drawer {
+    margin-top: 16px;
+    border-top: 1px dashed var(--border);
+    padding-top: 12px;
+    display: none;
+  }
+  .pool-drawer.open { display: block; }
+  .pool-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    max-height: 160px;
+    overflow-y: auto;
+  }
+  .pool-tag {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #e6d7bd;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .result-card {
+    text-align: center;
+    padding: 18px 12px;
+  }
+  .result-name {
+    font-size: 2rem;
+    color: var(--red);
+    margin: 10px 0 6px;
+  }
+  .result-meta {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .result-item {
+    display: inline-block;
+    background: #e8d6b5;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+  .hidden { display: none !important; }
+  .footer-note {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 18px;
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>游戏收集箱</h1>
-    <div class="sub">这里放我做过的游戏 · 点开就能玩，手机也能横屏玩</div>
-  </header>
+<div class="container">
+  <div class="header">
+    <h1>第五人格 · 本命角色猜心机</h1>
+    <p>在心里想好一位求生者或监管者，回答「是 / 不是 / 不确定」</p>
+  </div>
 
-  <div class="grid">
-    <div class="cell">
-      <a class="card" href="arena-smash/">
-        <div class="cover" style="background-image:url(arena-smash/cover.png)"></div>
-        <div class="meta">
-          <b>圆环大乱斗 · Arena Smash</b>
-          <p>3D 圆形擂台对战，100% 起有概率一击打飞出局。12 个角色、7 种武器（含隐藏，各有专属大招）、双摇杆瞄准、大招充能。</p>
-          <span class="tag">3D 对战 · 单人 / 同屏双人</span>
-        </div>
-      </a>
+  <!-- 首页 -->
+  <div id="view-start">
+    <div class="question-box">
+      <div class="question-text" style="font-size:1.1rem; font-weight:normal;">
+        收录求生者与监管者完整角色库<br><br>
+        • 外观特征与技能细节<strong>拆分为独立问题</strong><br>
+        • 当候选角色<strong>仅剩 2 位</strong>时开启终局锁定<br>
+        • 终局继续使用「是 / 不是 / 不确定」精确锁定手持物
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="startGame()">开始猜心</button>
+  </div>
 
-      <a class="card" href="voxel-shooter/">
-        <div class="cover" style="background-image:url(voxel-shooter/cover.png)"></div>
-        <div class="meta">
-          <b>体素射击 · Voxel Shooter</b>
-          <p>第一人称方块射击：波次刷怪、掩体走位、AK 换弹动画（左手拔插弹夹）、枪口火光与命中飘字。</p>
-          <span class="tag">FPS · 单机 · 键鼠</span>
-        </div>
-      </a>
+  <!-- 问答页 -->
+  <div id="view-quiz" class="hidden">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="q-counter">第 1 题</span>
+        <span id="c-counter">剩余可能：-- 位</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
 
-      <a class="card" href="drift-mountain/">
-        <div class="cover" style="background-image:url(drift-mountain/cover.png)"></div>
-        <div class="meta">
-          <b>山路漂移 · Drift Mountain</b>
-          <p>第三人称街机驾驶：1.08km 闭合山路（最小弯道半径 7.3m）、漂移烟雾与胎痕、程序化引擎声、8 个检查点圈速计时、双侧护栏与悬崖海面。W 前进 / S 倒车 / A D 转向 / 空格手刹漂移。</p>
-          <span class="tag">Unity 3D · 驾驶 · 单人 · 键鼠</span>
-        </div>
-      </a>
-      <details class="changelog">
-        <summary>版本更新 <span class="ver">v0.3.2</span><span class="chev">▾</span></summary>
-        <div class="body">
+    <div class="question-box">
+      <span id="q-badge" class="badge badge-gold">基础阵营</span>
+      <div class="question-text" id="q-text">Ta 是求生者阵营的角色吗？</div>
+    </div>
 
-          <details class="sub" open>
-            <summary><span class="vb">v0.3.2</span><span class="latest">最新</span><span class="chev">▾</span></summary>
-            <div class="notes">
-              <div class="grp">平衡</div>
-              <ul>
-                <li>给每一个武器适配了<em>专属大招</em>（空手 / 水枪 / 短霰弹枪 / 火焰喷射器 / 小刀 / 火箭筒 / 彩色 各不相同）</li>
-                <li><em>空手</em>情况下大招积攒速度<em>翻倍</em></li>
-                <li><em>水枪</em>与<em>火焰喷射器</em>命中不再产生击飞（只保留伤害、减速与灼烧）</li>
-              </ul>
-            </div>
-          </details>
+    <div class="btn-grid">
+      <button class="btn btn-yes" onclick="answer(1)">是</button>
+      <button class="btn btn-no" onclick="answer(0)">不是</button>
+    </div>
+    <button class="btn btn-unsure" onclick="answer(-1)">不确定 / 没注意</button>
 
-          <details class="sub">
-            <summary><span class="vb">v0.3.1</span><span class="chev">▾</span></summary>
-            <div class="notes">
-              <div class="grp">修复</div>
-              <ul>
-                <li>修复设置面板里的<em>兑换码输入框无法输入</em>的问题（现在可以正常打字/粘贴）</li>
-                <li>修复设置面板右上角 <em>✕ 无法点击</em>、点了关不掉的问题（现在点 ✕ 或点面板外都能返回）</li>
-              </ul>
-            </div>
-          </details>
+    <div class="toolbar">
+      <button class="btn btn-secondary" onclick="undo()">↩ 返回上一题</button>
+      <button class="btn btn-secondary" onclick="togglePool()">👁 查看候选池</button>
+      <button class="btn btn-secondary" onclick="startGame()">↻ 重来</button>
+    </div>
 
-          <details class="sub">
-            <summary><span class="vb">v0.3</span><span class="chev">▾</span></summary>
-            <div class="notes">
-              <div class="grp">平衡</div>
-              <ul>
-                <li>新增隐藏武器<em>「彩色」</em>：一次 5 颗导弹散射，射速 0.75s，攻击区域为霰弹枪的 <em>2.5 倍</em>（梯形）</li>
-                <li>「彩色」的导弹数值增强 <em>25%</em>（伤害 6 → 7.5，击飞 5.0 → 6.25）</li>
-                <li>「彩色」与火箭筒命中附带<em>震荡</em>：目标 0.5 秒内移动方向失控（随机方向乱走），带灰色粒子</li>
-                <li>扫射时 5 颗导弹各自独立结算伤害与爆炸范围</li>
-              </ul>
-              <div class="grp">修复</div>
-              <ul>
-                <li>未解锁的隐藏武器不再出现在武器选择栏</li>
-                <li>在设置里输入兑换码时，按键不再穿透到游戏（不会误触跳跃/技能）</li>
-              </ul>
-            </div>
-          </details>
-
-          <details class="sub">
-            <summary><span class="vb">v0.2</span><span class="chev">▾</span></summary>
-            <div class="notes">
-              <div class="grp">平衡</div>
-              <ul>
-                <li>水枪攻击间隔 <em>0.20s → 0.167s</em>（×1.2），命中减速到 75% 持续 0.2s</li>
-                <li>霰弹枪 <em>6 发随机 → 12 发均匀扇形</em>，每发 3 点击飞值</li>
-                <li>火箭筒改用导弹模型，弹体加宽，爆炸半径 <em>2.4 → 3.0</em></li>
-                <li>火焰喷射器命中<em>不再击飞</em>，改为灼烧：1.5s 内每 0.5s +2% 击飞值</li>
-                <li>AI 移速 <em>100% → 90%</em>，出招 5% 概率挥空</li>
-                <li>AI 走位加入随机绕行，改用 <em>45%~80%</em> 速度缓慢压上，不再直线冲脸</li>
-                <li>击飞规则：100% 起每一下 10% 概率直接打飞，每多 10% +5%</li>
-              </ul>
-              <div class="grp">修复</div>
-              <ul>
-                <li>修复顿帧时飞行中的子弹被直接销毁的问题（导致霰弹枪 12 发只结算 1 发）</li>
-                <li>修复角色换模型后武器不跟随、位置错乱的问题</li>
-              </ul>
-            </div>
-          </details>
-
-          <details class="sub">
-            <summary><span class="vb">v0.1</span><span class="chev">▾</span></summary>
-            <div class="notes">
-              <div class="grp">平衡</div>
-              <ul>
-                <li>初版数值：3 条命、100% 击飞阈值、3 个技能 + 打人充能的大招</li>
-              </ul>
-              <div class="grp">修复</div>
-              <ul>
-                <li>无（初版）</li>
-              </ul>
-            </div>
-          </details>
-
-        </div>
-      </details>
+    <div id="pool-drawer" class="pool-drawer">
+      <div style="font-size:0.85rem; color:var(--muted);" id="pool-title">当前可能的角色：</div>
+      <div class="pool-list" id="pool-list"></div>
     </div>
   </div>
 
-  <div class="empty">以后做的新游戏，加一个文件夹 + 上面这样一张卡片就行</div>
+  <!-- 结果页 -->
+  <div id="view-result" class="hidden">
+    <div class="result-card">
+      <span class="badge">✦ 猜心结果 ✦</span>
+      <div class="result-name" id="res-name">角色名</div>
+      <div class="result-meta" id="res-meta">求生者 · 牵制型</div>
+      <div class="result-item" id="res-item">专属手持物/核心机制：--</div>
+      <div class="btn-grid">
+        <button class="btn btn-yes" onclick="startGame()">猜中了！再来一局</button>
+        <button class="btn btn-no" onclick="wrongGuess()">没猜中，继续排除</button>
+      </div>
+    </div>
+  </div>
 
-  <footer>
-    单文件架构：每个游戏都是一个独立 HTML，不依赖服务器，离线也能玩。<br>
-    添加新游戏：新建 <code>your-game/index.html</code>，再复制一张卡片改标题和链接。
-  </footer>
+  <!-- 无匹配页 -->
+  <div id="view-empty" class="hidden">
+    <div class="result-card">
+      <span class="badge badge-gold">线索中断</span>
+      <div class="result-name" style="font-size:1.5rem;">暂时没有完全匹配的角色</div>
+      <div class="result-meta">可能有某个问题的答案和角色设定有点出入</div>
+      <button class="btn btn-primary" onclick="startGame()">重新开始一局</button>
+    </div>
+  </div>
+
+  <div class="footer-note">零外部依赖离线版 · 适合直接分享给朋友游玩</div>
 </div>
+
+<script>
+// 特征字段：
+// f: 阵营(1求生/0监管)
+// role: 定位文字
+// item: 专属手持物/核心机制
+// og: 早期元老(1/0)
+// hat: 戴帽子/头饰(1/0)
+// mask: 戴面具/头套(1/0)
+// longhair: 长发/披发(1/0)
+// weapon: 拿着明显冷兵器/武器(1/0)
+// music: 与乐器/绘画/艺术工具相关(1/0)
+// glass: 戴眼镜/眼罩/蒙眼(1/0)
+// dash: 有位移/冲刺/跳跃技能(1/0)
+// cross: 能穿墙/传送/跨地形(1/0)
+// dual: 有双形态/切换形态(1/0)
+// debuff: 有叠层/印记/专属Debuff(1/0)
+// startItem: 开局自带可消耗或切换道具(1/0)
+// summon: 有召唤物/分身/随从/傀儡(1/0)
+const CHARACTERS = [
+  // 求生者 - 破译
+  {n:"律师",f:1,role:"破译型",item:"地图",og:1,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:1,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"冒险家",f:1,role:"破译型",item:"格列佛游记",og:1,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:1,debuff:0,startItem:1,summon:0},
+  {n:"机械师",f:1,role:"破译型",item:"遥控器/玩偶",og:1,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:1,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:1},
+  {n:"盲女",f:1,role:"破译型",item:"盲杖",og:1,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:1,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"“囚徒”",f:1,role:"破译型",item:"电路连接器",og:0,hat:0,mask:0,longhair:1,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:1,summon:0},
+  {n:"作曲家",f:1,role:"破译型",item:"音叉",og:0,hat:0,mask:0,longhair:1,weapon:0,music:1,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"“法罗女士”",f:1,role:"破译型",item:"手杖",og:0,hat:1,mask:0,longhair:1,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:1,summon:0},
+  // 求生者 - 救援
+  {n:"佣兵",f:1,role:"救援型",item:"钢铁护腕",og:1,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:1,cross:0,dual:0,debuff:1,startItem:1,summon:0},
+  {n:"空军",f:1,role:"救援型",item:"信号枪",og:1,hat:1,mask:0,longhair:0,weapon:1,music:0,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"大副",f:1,role:"救援型",item:"海神怀表",og:0,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:1},
+  {n:"守墓人",f:1,role:"救援型",item:"铁铲",og:0,hat:0,mask:0,longhair:1,weapon:1,music:0,glass:0,dash:1,cross:1,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"记者",f:1,role:"救援型",item:"照相机",og:0,hat:1,mask:0,longhair:1,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:1},
+  {n:"“骑士”",f:1,role:"救援型",item:"战术预见头盔",og:0,hat:0,mask:1,longhair:0,weapon:1,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:1,summon:0},
+  // 求生者 - 辅助
+  {n:"先知",f:1,role:"辅助型",item:"役鸟",og:0,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:1,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:1},
+  {n:"入殓师",f:1,role:"辅助型",item:"化妆箱/灵柩",og:0,hat:0,mask:1,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:1,dual:0,debuff:0,startItem:1,summon:1},
+  {n:"邮差",f:1,role:"辅助型",item:"信件/送信犬",og:0,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:1,summon:1},
+  {n:"“心理学家”",f:1,role:"辅助型",item:"哨子",og:0,hat:0,mask:0,longhair:1,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"“小女孩”",f:1,role:"辅助型",item:"回忆碎片",og:0,hat:0,mask:0,longhair:1,weapon:0,music:0,glass:0,dash:0,cross:1,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"祭司",f:1,role:"辅助型",item:"门之钥",og:1,hat:0,mask:0,longhair:1,weapon:0,music:0,glass:0,dash:0,cross:1,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"前锋",f:1,role:"辅助型",item:"橄榄球",og:1,hat:0,mask:1,longhair:0,weapon:0,music:0,glass:0,dash:1,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"牛仔",f:1,role:"辅助型",item:"套索",og:1,hat:1,mask:0,longhair:0,weapon:1,music:0,glass:0,dash:1,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"野人",f:1,role:"辅助型",item:"野性伙伴(野猪)",og:0,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:1,cross:0,dual:1,debuff:0,startItem:1,summon:1},
+  {n:"击球手",f:1,role:"辅助型",item:"板球",og:0,hat:0,mask:0,longhair:0,weapon:1,music:0,glass:0,dash:0,cross:0,dual:1,debuff:0,startItem:1,summon:0},
+  {n:"“逃脱大师”",f:1,role:"辅助型",item:"逃生机关",og:0,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:1,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"幻灯师",f:1,role:"辅助型",item:"幻灯机",og:0,hat:0,mask:0,longhair:1,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:1,summon:1},
+  // 求生者 - 牵制
+  {n:"幸运儿",f:1,role:"牵制型",item:"许愿箱子",og:1,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:1,dash:0,cross:0,dual:0,debuff:0,startItem:0,summon:0},
+  {n:"医生",f:1,role:"牵制型",item:"镇静剂(针管)",og:1,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"“慈善家”",f:1,role:"牵制型",item:"手电筒",og:1,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:1,summon:0},
+  {n:"园丁",f:1,role:"牵制型",item:"工具箱",og:1,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"魔术师",f:1,role:"牵制型",item:"魔术棒",og:1,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:1},
+  {n:"调香师",f:1,role:"牵制型",item:"忘忧之香",og:1,hat:0,mask:0,longhair:1,weapon:0,music:0,glass:0,dash:0,cross:1,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"舞女",f:1,role:"牵制型",item:"八音盒",og:1,hat:0,mask:0,longhair:1,weapon:0,music:1,glass:0,dash:1,cross:0,dual:1,debuff:1,startItem:1,summon:1},
+  {n:"勘探员",f:1,role:"牵制型",item:"陨石磁铁",og:0,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:1,debuff:1,startItem:1,summon:0},
+  {n:"咒术师",f:1,role:"牵制型",item:"猿猴咒像",og:0,hat:0,mask:0,longhair:1,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:1,summon:0},
+  {n:"杂技演员",f:1,role:"牵制型",item:"三色爆弹",og:0,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:1,cross:1,dual:1,debuff:1,startItem:1,summon:0},
+  {n:"调酒师",f:1,role:"牵制型",item:"多夫林酒",og:0,hat:0,mask:0,longhair:1,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"昆虫学者",f:1,role:"牵制型",item:"捕虫网",og:0,hat:1,mask:1,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:1,summon:1},
+  {n:"画家",f:1,role:"牵制型",item:"画板",og:0,hat:1,mask:0,longhair:1,weapon:0,music:1,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:1},
+  {n:"玩具商",f:1,role:"牵制型",item:"弹射板车/滑翔翼",og:0,hat:0,mask:0,longhair:1,weapon:0,music:0,glass:0,dash:1,cross:1,dual:1,debuff:0,startItem:1,summon:0},
+  {n:"病患",f:1,role:"牵制型",item:"钩爪",og:0,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:1,cross:1,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"小说家",f:1,role:"牵制型",item:"隐喻笔记",og:0,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:1,dash:0,cross:1,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"哭泣小丑",f:1,role:"牵制型",item:"火箭",og:0,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:1,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"“教授”",f:1,role:"牵制型",item:"鳞片硬化",og:0,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:1,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"古董商",f:1,role:"牵制型",item:"机关箫",og:0,hat:0,mask:0,longhair:1,weapon:1,music:1,glass:0,dash:1,cross:0,dual:0,debuff:1,startItem:1,summon:0},
+  {n:"飞行家",f:1,role:"牵制型",item:"飞行背包",og:0,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:1,dash:1,cross:1,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"啦啦队员",f:1,role:"牵制型",item:"花球",og:0,hat:0,mask:0,longhair:1,weapon:0,music:0,glass:0,dash:1,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"木偶师",f:1,role:"牵制型",item:"木偶(路易)",og:0,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:1,debuff:0,startItem:1,summon:1},
+  {n:"火灾调查员",f:1,role:"牵制型",item:"充气气囊",og:0,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:1,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"气象学家",f:1,role:"牵制型",item:"气象瓶",og:0,hat:1,mask:0,longhair:1,weapon:0,music:0,glass:1,dash:1,cross:0,dual:1,debuff:1,startItem:1,summon:0},
+  {n:"弓箭手",f:1,role:"牵制型",item:"弓箭",og:0,hat:0,mask:0,longhair:1,weapon:1,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:1,summon:0},
+  {n:"斗牛士",f:1,role:"牵制型",item:"斗牛披风",og:0,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:1,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"默剧艺人",f:1,role:"牵制型",item:"默剧道具",og:0,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"“神童”",f:1,role:"牵制型",item:"机关道具",og:0,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+  {n:"出版编辑",f:1,role:"牵制型",item:"手稿/钢笔",og:0,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:1,dash:0,cross:0,dual:0,debuff:0,startItem:1,summon:0},
+
+  // 监管者 - 追击
+  {n:"小丑",f:0,role:"追击型",item:"火箭改装/冲刺",og:1,hat:1,mask:0,longhair:0,weapon:1,music:0,glass:0,dash:1,cross:0,dual:0,debuff:1,startItem:0,summon:0},
+  {n:"鹿头",f:0,role:"追击型",item:"链爪(钩子)",og:1,hat:0,mask:1,longhair:0,weapon:1,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:0,summon:0},
+  {n:"“杰克”",f:0,role:"追击型",item:"雾刃/隐身",og:1,hat:1,mask:1,longhair:0,weapon:1,music:0,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:0,summon:0},
+  {n:"蜘蛛",f:0,role:"追击型",item:"结网/吐丝",og:1,hat:0,mask:1,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:0,summon:0},
+  {n:"红蝶",f:0,role:"追击型",item:"刹那生灭/燕尾蝶",og:1,hat:0,mask:1,longhair:1,weapon:1,music:0,glass:0,dash:1,cross:1,dual:1,debuff:0,startItem:0,summon:0},
+  {n:"爱哭鬼",f:0,role:"追击型",item:"安息松/怨灵",og:0,hat:0,mask:1,longhair:0,weapon:1,music:0,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:0,summon:1},
+  {n:"孽蜥",f:0,role:"追击型",item:"致命坠击(跳)",og:0,hat:0,mask:0,longhair:0,weapon:1,music:0,glass:0,dash:1,cross:1,dual:0,debuff:0,startItem:0,summon:0},
+  {n:"红夫人",f:0,role:"追击型",item:"水镜/镜影",og:0,hat:0,mask:0,longhair:1,weapon:1,music:0,glass:0,dash:0,cross:1,dual:0,debuff:0,startItem:0,summon:1},
+  {n:"“噩梦”",f:0,role:"追击型",item:"渡鸦/飞掠",og:0,hat:0,mask:1,longhair:0,weapon:1,music:0,glass:0,dash:1,cross:1,dual:0,debuff:1,startItem:0,summon:1},
+  {n:"守夜人",f:0,role:"追击型",item:"风域/风行",og:0,hat:0,mask:1,longhair:1,weapon:1,music:0,glass:0,dash:1,cross:1,dual:1,debuff:0,startItem:0,summon:0},
+  {n:"歌剧演员",f:0,role:"追击型",item:"暗影之跃",og:0,hat:0,mask:1,longhair:1,weapon:1,music:1,glass:0,dash:1,cross:1,dual:0,debuff:0,startItem:0,summon:0},
+  {n:"“愚人金”",f:0,role:"追击型",item:"矿镐/坍塌",og:0,hat:0,mask:0,longhair:0,weapon:1,music:0,glass:0,dash:1,cross:0,dual:0,debuff:1,startItem:0,summon:0},
+  // 监管者 - 守椅
+  {n:"厂长",f:0,role:"守椅型",item:"傀儡/怨火娃娃",og:1,hat:0,mask:1,longhair:0,weapon:1,music:0,glass:0,dash:0,cross:1,dual:0,debuff:0,startItem:0,summon:1},
+  {n:"黄衣之主",f:0,role:"守椅型",item:"深渊之触(触手)",og:1,hat:0,mask:1,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:0,summon:1},
+  {n:"26号守卫(邦邦)",f:0,role:"守椅型",item:"定时炸弹",og:0,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:0,summon:0},
+  {n:"“使徒”",f:0,role:"守椅型",item:"爱猫/寂静",og:0,hat:0,mask:0,longhair:1,weapon:1,music:0,glass:0,dash:1,cross:0,dual:0,debuff:1,startItem:0,summon:1},
+  {n:"小提琴家",f:0,role:"守椅型",item:"奏鸣曲(琴弦)",og:0,hat:0,mask:0,longhair:1,weapon:1,music:1,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:0,summon:0},
+  {n:"雕刻家",f:0,role:"守椅型",item:"雕像夹击",og:0,hat:0,mask:0,longhair:1,weapon:1,music:1,glass:0,dash:0,cross:0,dual:0,debuff:0,startItem:0,summon:1},
+  {n:"渔女",f:0,role:"守椅型",item:"鱼叉/水汽",og:0,hat:0,mask:0,longhair:1,weapon:1,music:0,glass:0,dash:1,cross:0,dual:0,debuff:1,startItem:0,summon:0},
+  {n:"蜡像师",f:0,role:"守椅型",item:"浇筑蜡油",og:0,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:1,debuff:1,startItem:0,summon:0},
+  // 监管者 - 控场
+  {n:"宿伞之魂",f:0,role:"控场型",item:"镇魂伞(黑白切换)",og:1,hat:0,mask:0,longhair:1,weapon:1,music:0,glass:0,dash:0,cross:1,dual:1,debuff:1,startItem:0,summon:0},
+  {n:"摄影师",f:0,role:"控场型",item:"相中世界(照相机)",og:1,hat:0,mask:0,longhair:1,weapon:1,music:0,glass:0,dash:0,cross:1,dual:0,debuff:0,startItem:0,summon:0},
+  {n:"疯眼",f:0,role:"控场型",item:"控制台/机关墙",og:0,hat:0,mask:0,longhair:0,weapon:1,music:0,glass:1,dash:0,cross:0,dual:0,debuff:0,startItem:0,summon:0},
+  {n:"梦之女巫",f:0,role:"控场型",item:"信徒寄生",og:0,hat:0,mask:0,longhair:1,weapon:0,music:0,glass:0,dash:0,cross:0,dual:0,debuff:1,startItem:0,summon:1},
+  {n:"“博士”",f:0,role:"控场型",item:"重剑/能量涌动",og:0,hat:0,mask:0,longhair:0,weapon:1,music:0,glass:0,dash:1,cross:0,dual:1,debuff:1,startItem:0,summon:0},
+  {n:"破轮",f:0,role:"控场型",item:"车轮滚滚/穿刺",og:0,hat:0,mask:1,longhair:0,weapon:0,music:0,glass:0,dash:1,cross:0,dual:1,debuff:1,startItem:0,summon:0},
+  {n:"“记录员”",f:0,role:"控场型",item:"记录/宣读",og:0,hat:1,mask:0,longhair:0,weapon:0,music:0,glass:1,dash:0,cross:0,dual:0,debuff:1,startItem:0,summon:0},
+  {n:"隐士",f:0,role:"控场型",item:"极性电磁球",og:0,hat:0,mask:0,longhair:1,weapon:1,music:0,glass:0,dash:0,cross:1,dual:1,debuff:1,startItem:0,summon:0},
+  {n:"时空之影",f:0,role:"控场型",item:"伊斯人附身",og:0,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:1,dual:0,debuff:1,startItem:0,summon:1},
+  {n:"“跛脚羊”",f:0,role:"控场型",item:"牢笼空间",og:0,hat:0,mask:1,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:1,dual:0,debuff:0,startItem:0,summon:0},
+  {n:"“喧嚣”",f:0,role:"控场型",item:"舞台爆弹",og:0,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:1,cross:0,dual:1,debuff:1,startItem:0,summon:1},
+  {n:"杂货商",f:0,role:"控场型",item:"自然吸收/交易",og:0,hat:0,mask:0,longhair:0,weapon:0,music:0,glass:0,dash:0,cross:0,dual:1,debuff:0,startItem:0,summon:0}
+];
+
+const QUESTIONS = [
+  {key:"f", cat:"基础阵营", text:"Ta 是求生者阵营的角色吗？"},
+  {key:"og", cat:"登场时间", text:"Ta 是早期登场的元老/老牌角色吗？"},
+  {key:"hat", cat:"外观特征", text:"Ta 外观上戴着帽子或明显的头饰吗？"},
+  {key:"mask", cat:"外观特征", text:"Ta 外观上戴着面具或遮住脸的头套吗？"},
+  {key:"longhair", cat:"外观特征", text:"Ta 是长发或披发造型吗？"},
+  {key:"weapon", cat:"外观特征", text:"Ta 手里拿着明显的冷兵器、枪械或攻击性武器吗？"},
+  {key:"music", cat:"外观特征", text:"Ta 和乐器、绘画或艺术工具相关吗？"},
+  {key:"glass", cat:"外观特征", text:"Ta 戴着眼镜、眼罩，或蒙着眼睛吗？"},
+  {key:"dash", cat:"技能机制", text:"Ta 拥有位移、冲刺或跳跃类技能吗？"},
+  {key:"cross", cat:"技能机制", text:"Ta 能够穿墙、传送或跨地形移动吗？"},
+  {key:"dual", cat:"技能机制", text:"Ta 拥有双形态或可以切换形态/模式吗？"},
+  {key:"debuff", cat:"技能机制", text:"Ta 的技能带有叠层、印记或专属 Debuff 机制吗？"},
+  {key:"startItem", cat:"技能机制", text:"Ta 开局自带可消耗、使用或切换的手持物吗？"},
+  {key:"summon", cat:"技能机制", text:"Ta 可以召唤分身、随从、傀儡或衍生物吗？"}
+];
+
+let pool = [];
+let asked = new Set();
+let history = [];
+let currentQ = null;
+let initialCount = CHARACTERS.length;
+
+function show(id) {
+  ["view-start","view-quiz","view-result","view-empty"].forEach(v => {
+    document.getElementById(v).classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function startGame() {
+  pool = [...CHARACTERS];
+  asked = new Set();
+  history = [];
+  currentQ = null;
+  document.getElementById("pool-drawer").classList.remove("open");
+  show("view-quiz");
+  nextQuestion();
+}
+
+function pickBestQuestion() {
+  // 严格剩 2 人时触发 B 模式终局手持物锁定
+  if (pool.length === 2) {
+    const a = pool[0];
+    return {
+      isEndgame: true,
+      target: a,
+      cat: "✦ 终局锁定 · 最后二选一 ✦",
+      text: `Ta 的专属手持物或核心机制是不是「${a.item}」？`
+    };
+  }
+  // 优先问阵营
+  if (!asked.has("f") && pool.some(c => c.f === 1) && pool.some(c => c.f === 0)) {
+    return QUESTIONS[0];
+  }
+  let best = null;
+  let bestScore = Infinity;
+  for (const q of QUESTIONS) {
+    if (asked.has(q.key)) continue;
+    const yes = pool.filter(c => c[q.key] === 1).length;
+    const no = pool.length - yes;
+    if (yes === 0 || no === 0) continue;
+    const diff = Math.abs(yes - no);
+    if (diff < bestScore) {
+      bestScore = diff;
+      best = q;
+    }
+  }
+  if (!best) {
+    // 若属性无法继续区分，直接用第一位角色的手持物提问
+    const t = pool[0];
+    return {
+      isEndgame: true,
+      target: t,
+      cat: "手持物锁定",
+      text: `Ta 的专属手持物或核心机制是不是「${t.item}」？`
+    };
+  }
+  return best;
+}
+
+function nextQuestion() {
+  if (pool.length === 0) {
+    show("view-empty");
+    return;
+  }
+  if (pool.length === 1) {
+    showResult(pool[0]);
+    return;
+  }
+  currentQ = pickBestQuestion();
+  const badge = document.getElementById("q-badge");
+  badge.textContent = currentQ.cat;
+  badge.className = currentQ.isEndgame ? "badge" : "badge badge-gold";
+  document.getElementById("q-text").textContent = currentQ.text;
+  document.getElementById("q-counter").textContent = `第 ${history.length + 1} 题`;
+  document.getElementById("c-counter").textContent = `剩余可能：${pool.length} 位`;
+  const pct = Math.min(100, Math.round(((initialCount - pool.length) / (initialCount - 1)) * 100));
+  document.getElementById("progress-fill").style.width = pct + "%";
+  renderPool();
+}
+
+function answer(val) {
+  history.push({ pool: [...pool], asked: new Set(asked) });
+  if (currentQ.isEndgame) {
+    if (val === 1) {
+      pool = [currentQ.target];
+    } else if (val === 0) {
+      pool = pool.filter(c => c.n !== currentQ.target.n);
+    } else {
+      // 不确定则跳过，直接给出最可能的第一位
+      showResult(currentQ.target);
+      return;
+    }
+  } else {
+    asked.add(currentQ.key);
+    if (val === 1 || val === 0) {
+      pool = pool.filter(c => c[currentQ.key] === val);
+    }
+  }
+  nextQuestion();
+}
+
+function undo() {
+  if (history.length === 0) return;
+  const prev = history.pop();
+  pool = prev.pool;
+  asked = prev.asked;
+  nextQuestion();
+}
+
+function showResult(char) {
+  document.getElementById("res-name").textContent = char.n;
+  document.getElementById("res-meta").textContent = `${char.f === 1 ? "求生者" : "监管者"} · ${char.role}`;
+  document.getElementById("res-item").textContent = `专属手持物 / 核心机制：${char.item}`;
+  show("view-result");
+}
+
+function wrongGuess() {
+  const guessedName = document.getElementById("res-name").textContent;
+  pool = pool.filter(c => c.n !== guessedName);
+  show("view-quiz");
+  nextQuestion();
+}
+
+function togglePool() {
+  document.getElementById("pool-drawer").classList.toggle("open");
+}
+
+function renderPool() {
+  const list = document.getElementById("pool-list");
+  document.getElementById("pool-title").textContent = `当前可能的角色（${pool.length} 位）：`;
+  list.innerHTML = pool.map(c => `<span class="pool-tag">${c.n}</span>`).join("");
+}
+</script>
 </body>
 </html>
