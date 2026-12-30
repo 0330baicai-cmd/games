@@ -1,0 +1,1151 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《第五人格》本命角色智能猜心机 · 庄园手账</title>
+  <style>
+    /* 基础重置与哥特庄园手账配色变量 */
+    :root {
+      --bg-ink: #14100d;
+      --bg-deep: #1d1712;
+      --parchment: #e8dcc4;
+      --parchment-light: #f2e8d4;
+      --parchment-dark: #d6c39f;
+      --gold: #b8964e;
+      --gold-light: #d9bb73;
+      --crimson: #7a1c1c;
+      --crimson-hover: #962424;
+      --ink-text: #2a1e16;
+      --ink-muted: #5c4632;
+      --border-soft: rgba(122, 28, 28, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      background-color: var(--bg-ink);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(122, 28, 28, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(184, 150, 78, 0.14), transparent 48%),
+        linear-gradient(180deg, #120e0b 0%, #1a1410 100%);
+      color: #f3e9d6;
+      font-family: Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* 顶部页眉 */
+    .header {
+      width: 100%;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(184, 150, 78, 0.28);
+      background: rgba(12, 9, 7, 0.72);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .seal {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #a82828, #6b1515 72%, #3f0a0a);
+      border: 2px solid var(--gold-light);
+      color: #f8ebd0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+      flex-shrink: 0;
+    }
+
+    .seal-lg {
+      width: 56px;
+      height: 56px;
+      font-size: 24px;
+      margin: 0 auto 14px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: rgba(217, 187, 115, 0.7);
+      letter-spacing: 2px;
+    }
+
+    .header-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 150, 78, 0.55);
+      background: rgba(122, 28, 28, 0.3);
+      color: #f4e6c9;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .header-btn:hover {
+      background: rgba(122, 28, 28, 0.55);
+      border-color: var(--gold-light);
+    }
+
+    /* 主容器 */
+    .main {
+      flex: 1;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 羊皮纸主卡片 */
+    .card {
+      width: 100%;
+      background: linear-gradient(145deg, var(--parchment-light) 0%, var(--parchment) 55%, var(--parchment-dark) 100%);
+      color: var(--ink-text);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 28px 24px;
+      position: relative;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.75),
+        inset 0 0 0 4px rgba(122, 28, 28, 0.1),
+        inset 0 0 40px rgba(92, 62, 32, 0.22);
+    }
+
+    /* 四角烫金装饰 */
+    .corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+    }
+    .corner-tl { top: 8px; left: 8px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+    .corner-tr { top: 8px; right: 8px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+    .corner-bl { bottom: 8px; left: 8px; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+    .corner-br { bottom: 8px; right: 8px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+
+    .text-center { text-align: center; }
+
+    .subtitle-tag {
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+
+    .title-lg {
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: bold;
+      color: #21160f;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .divider {
+      height: 1px;
+      margin: 20px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      width: 85%;
+    }
+
+    .desc {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      font-size: 15px;
+      color: #463424;
+    }
+
+    .desc strong {
+      color: var(--crimson);
+    }
+
+    /* 按钮系统 */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 12px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease, background 0.2s ease;
+      border: 1.5px solid transparent;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-crimson {
+      background: linear-gradient(135deg, #982424 0%, var(--crimson) 100%);
+      color: #f8ecd4;
+      border-color: var(--gold-light);
+      box-shadow: 0 6px 16px rgba(122, 28, 28, 0.35);
+    }
+
+    .btn-crimson:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d7b76e 0%, var(--gold) 100%);
+      color: #21160f;
+      border-color: #f3dfad;
+      box-shadow: 0 5px 14px rgba(140, 106, 42, 0.28);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-ink {
+      background: rgba(42, 30, 22, 0.08);
+      color: var(--ink-text);
+      border-color: #8c6d3f;
+    }
+
+    .btn-ink:hover:not(:disabled) {
+      background: rgba(42, 30, 22, 0.16);
+      transform: translateY(-1px);
+    }
+
+    /* 问答页状态栏 */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .badge-dark {
+      background: #2a1e16;
+      color: #f3e4c3;
+    }
+
+    .badge-cat {
+      background: rgba(184, 150, 78, 0.24);
+      color: #563e1f;
+      border: 1px solid rgba(140, 109, 63, 0.45);
+    }
+
+    .badge-final {
+      background: var(--crimson);
+      color: #fff2d6;
+      border: 1px solid var(--gold-light);
+      box-shadow: 0 2px 10px rgba(122, 28, 28, 0.35);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(42, 30, 22, 0.15);
+      border: 1px solid rgba(140, 109, 63, 0.4);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 100%);
+      transition: width 0.3s ease;
+    }
+
+    .final-banner {
+      background: rgba(122, 28, 28, 0.12);
+      border: 1px solid rgba(122, 28, 28, 0.45);
+      color: #6a1717;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .question-box {
+      padding: 16px 8px 22px;
+      text-align: center;
+    }
+
+    .question-text {
+      font-size: clamp(20px, 3.6vw, 28px);
+      font-weight: bold;
+      color: #21160f;
+      line-height: 1.4;
+    }
+
+    .answer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .answer-grid .btn {
+      border-radius: 12px;
+      padding: 15px 12px;
+      font-size: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .answer-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 22px 16px;
+      }
+    }
+
+    /* 候选池抽屉 */
+    .drawer-wrap {
+      margin-top: 20px;
+      border-top: 1px dashed rgba(140, 109, 63, 0.45);
+      padding-top: 14px;
+    }
+
+    .drawer-toggle {
+      width: 100%;
+      background: rgba(42, 30, 22, 0.06);
+      border: 1px solid rgba(140, 109, 63, 0.45);
+      border-radius: 10px;
+      padding: 9px 14px;
+      color: var(--ink-text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-toggle:hover {
+      background: rgba(42, 30, 22, 0.12);
+    }
+
+    .drawer-content {
+      margin-top: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 250, 238, 0.65);
+      border: 1px solid rgba(140, 109, 63, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid;
+      font-weight: 600;
+    }
+
+    .chip-s {
+      background: #fbf4e3;
+      border-color: rgba(140, 109, 63, 0.45);
+      color: #3a2a1d;
+    }
+
+    .chip-h {
+      background: #f9e6e6;
+      border-color: rgba(122, 28, 28, 0.38);
+      color: #631616;
+    }
+
+    /* 结果页 */
+    .result-name {
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: bold;
+      color: #21160f;
+      margin: 10px 0 12px;
+    }
+
+    .item-card {
+      max-width: 540px;
+      margin: 18px auto 0;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: rgba(255, 250, 238, 0.8);
+      border: 1.5px solid var(--gold);
+      color: #36271b;
+      font-size: 15px;
+    }
+
+    .item-card-title {
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--crimson);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .win-notice {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(184, 150, 78, 0.2);
+      border: 1px solid var(--gold);
+      color: #5b3d17;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* 全角色图鉴 */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      border: 1px solid #8c6d3f;
+      background: rgba(255, 250, 238, 0.7);
+      color: var(--ink-text);
+    }
+
+    .filter-btn.active {
+      background: var(--crimson);
+      color: #f8ecd4;
+      border-color: var(--gold-light);
+    }
+
+    .codex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .codex-item {
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 250, 238, 0.78);
+      border: 1px solid rgba(140, 109, 63, 0.45);
+      text-align: left;
+    }
+
+    .codex-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .codex-name {
+      font-weight: bold;
+      font-size: 15px;
+      color: #21160f;
+    }
+
+    .codex-role {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .codex-item-desc {
+      font-size: 12px;
+      color: var(--crimson);
+      font-weight: bold;
+    }
+
+    /* 页脚 */
+    .footer {
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 12px;
+      color: rgba(232, 220, 196, 0.48);
+      border-top: 1px solid rgba(184, 150, 78, 0.18);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      color: var(--crimson);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <button type="button" class="brand" id="btn-brand-home">
+        <span class="seal">V</span>
+        <span>
+          <span class="brand-title" style="display:block;">庄园智能猜心机</span>
+          <span class="brand-sub" style="display:block;">IDENTITY V · DEDUCTION</span>
+        </span>
+      </button>
+      <button type="button" class="header-btn" id="btn-header-codex">全角色图鉴</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div id="app" style="width:100%;"></div>
+  </main>
+
+  <footer class="footer">
+    完全独立零外部依赖版 · 收录 54 位求生者与 32 位监管者 · 仅作娱乐交流
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 角色构造函数，确保每一位角色都拥有完整且独立的布尔特征
+      function makeChar(name, faction, role, item, opts) {
+        return {
+          name: name,
+          faction: faction, // "求生者" | "监管者"
+          isSurvivor: faction === '求生者',
+          role: role,
+          item: item,
+          isOG: !!opts.isOG,
+          // 外观特征（独立维度）
+          hasMask: !!opts.hasMask,
+          hasHat: !!opts.hasHat,
+          hasLongHair: !!opts.hasLongHair,
+          hasWeapon: !!opts.hasWeapon,
+          hasInstrument: !!opts.hasInstrument,
+          hasGlasses: !!opts.hasGlasses,
+          // 技能细节/机制（独立维度）
+          hasDash: !!opts.hasDash,
+          hasTeleport: !!opts.hasTeleport,
+          hasDualForm: !!opts.hasDualForm,
+          hasDebuff: !!opts.hasDebuff,
+          hasConsumable: !!opts.hasConsumable,
+          hasSummon: !!opts.hasSummon
+        };
+      }
+
+      // =========================================================================
+      // 全角色数据库：54 位求生者 + 32 位监管者 = 86 位
+      // =========================================================================
+      const CHARACTERS = [
+        // --- 求生者 · 破译型 (7) ---
+        makeChar('律师', '求生者', '破译', '地图（透视密码机与监管者位置，破译加速且免疫震慑）', { isOG: true, hasGlasses: true, hasConsumable: true }),
+        makeChar('冒险家', '求生者', '破译', '微缩书页（缩小身体隐匿并挖取密码书页）', { isOG: true, hasHat: true, hasDualForm: true, hasConsumable: true }),
+        makeChar('机械师', '求生者', '破译', '遥控器与机械玩偶（双线遥控修机）', { isOG: true, hasHat: true, hasGlasses: true, hasConsumable: true, hasSummon: true }),
+        makeChar('盲女', '求生者', '破译', '盲杖（轻敲回荡全图声波透视监管者）', { isOG: true, hasHat: true, hasGlasses: true, hasConsumable: true }),
+        makeChar('“囚徒”', '求生者', '破译', '连接导线与电极（串联密码机并附带防身电击）', { hasLongHair: true, hasDebuff: true }),
+        makeChar('作曲家', '求生者', '破译', '音律调音器（踩节拍破译并可音叉冲刺）', { hasLongHair: true, hasInstrument: true, hasDash: true, hasDebuff: true, hasConsumable: true }),
+        makeChar('“法罗女士”', '求生者', '破译', '香囊与藏匿（转移破译进度并隐匿踪迹）', { hasHat: true, hasLongHair: true, hasConsumable: true }),
+
+        // --- 求生者 · 救援型 (6) ---
+        makeChar('佣兵', '求生者', '救援', '钢铁护腕（弹射冲刺位移，自带小搏命延迟倒地）', { isOG: true, hasHat: true, hasDash: true, hasDebuff: true, hasConsumable: true }),
+        makeChar('空军', '求生者', '救援', '信号枪（正面击中眩晕监管者）', { isOG: true, hasHat: true, hasWeapon: true, hasConsumable: true }),
+        makeChar('大副', '求生者', '救援', '海神怀表（摇曳制造催眠残影混淆方向）', { hasHat: true, hasConsumable: true, hasSummon: true }),
+        makeChar('守墓人', '求生者', '救援', '铁铲（遁入地底免疫绝大多数守椅伤害）', { hasLongHair: true, hasWeapon: true, hasDash: true, hasTeleport: true, hasDualForm: true, hasConsumable: true }),
+        makeChar('记者', '求生者', '救援', '老式相机（召唤“小奥菲斯”幻影救援或抗刀）', { hasHat: true, hasLongHair: true, hasConsumable: true, hasSummon: true }),
+        makeChar('“骑士”', '求生者', '救援', '战术指令与头盔（预判监管者下一步行动进行反制）', { hasMask: true, hasWeapon: true, hasDebuff: true, hasConsumable: true }),
+
+        // --- 求生者 · 辅助型 (12) ---
+        makeChar('先知', '求生者', '辅助', '役鸟（派遣猫头鹰飞向队友抵挡一次伤害）', { isOG: true, hasHat: true, hasGlasses: true, hasConsumable: true, hasSummon: true }),
+        makeChar('入殓师', '求生者', '辅助', '化妆箱与灵柩（提前绘容让队友远距离无伤返生）', { hasMask: true, hasTeleport: true, hasConsumable: true, hasSummon: true }),
+        makeChar('邮差', '求生者', '辅助', '信件与送信犬（派小犬送信增益队友并扑咬减速）', { hasHat: true, hasDebuff: true, hasConsumable: true, hasSummon: true }),
+        makeChar('“心理学家”', '求生者', '辅助', '口哨与应激（自带额外抗刀应激并远程移情治疗）', { hasLongHair: true, hasDebuff: true, hasConsumable: true }),
+        makeChar('“小女孩”', '求生者', '辅助', '记忆碎片（推开危险波纹并传送附身守护队友）', { hasLongHair: true, hasDash: true, hasTeleport: true, hasDualForm: true, hasConsumable: true }),
+        makeChar('祭司', '求生者', '辅助', '门之钥（在墙体间开启穿墙短洞与跨图大洞）', { isOG: true, hasHat: true, hasLongHair: true, hasDash: true, hasTeleport: true, hasConsumable: true, hasSummon: true }),
+        makeChar('前锋', '求生者', '辅助', '橄榄球（全速冲刺撞击眩晕监管者）', { isOG: true, hasMask: true, hasDash: true, hasConsumable: true }),
+        makeChar('牛仔', '求生者', '辅助', '套索（远距离钩起队友背在身上或越障转点）', { isOG: true, hasHat: true, hasWeapon: true, hasDash: true, hasConsumable: true }),
+        makeChar('野人', '求生者', '辅助', '野猪伙伴（骑乘冲锋撞击干扰替队友解围）', { hasLongHair: true, hasDash: true, hasDualForm: true, hasConsumable: true, hasSummon: true }),
+        makeChar('击球手', '求生者', '辅助', '板球棒与板球（击退并打断监管者追击节奏）', { hasHat: true, hasWeapon: true, hasDualForm: true, hasDebuff: true, hasConsumable: true }),
+        makeChar('“逃脱大师”', '求生者', '辅助', '逃脱装置（灵活化解危机与支援队友脱身）', { hasDash: true, hasTeleport: true, hasConsumable: true }),
+        makeChar('幻灯师', '求生者', '辅助', '幻灯机（利用光影投影干扰并支援团队）', { hasLongHair: true, hasInstrument: true, hasDebuff: true, hasConsumable: true, hasSummon: true }),
+
+        // --- 求生者 · 牵制型 (29) ---
+        makeChar('幸运儿', '求生者', '牵制', '幸运包裹与许愿（向箱子许愿获取基础道具）', { isOG: true, hasGlasses: true }),
+        makeChar('医生', '求生者', '牵制', '镇静剂（随时自我治疗与高效救治队友）', { isOG: true, hasHat: true, hasConsumable: true }),
+        makeChar('“慈善家”', '求生者', '牵制', '手电筒（强光照射令监管者暂时失明）', { isOG: true, hasDebuff: true, hasConsumable: true }),
+        makeChar('园丁', '求生者', '牵制', '工具箱（开局护盾回忆并可拆毁狂欢之椅）', { isOG: true, hasHat: true, hasConsumable: true }),
+        makeChar('魔术师', '求生者', '牵制', '魔术棒（隐身加速并留下幻象替身）', { isOG: true, hasHat: true, hasInstrument: true, hasDash: true, hasConsumable: true, hasSummon: true }),
+        makeChar('调香师', '求生者', '牵制', '忘忧之香（记录状态，受伤后可优雅回溯至原点）', { isOG: true, hasHat: true, hasLongHair: true, hasTeleport: true, hasConsumable: true }),
+        makeChar('舞女', '求生者', '牵制', '快慢八音盒（掌控区域移速节奏并滑步牵制）', { isOG: true, hasLongHair: true, hasInstrument: true, hasDash: true, hasDualForm: true, hasDebuff: true, hasConsumable: true, hasSummon: true }),
+        makeChar('勘探员', '求生者', '牵制', '磁铁（同极相斥、异极相吸打出眩晕或拉距）', { hasHat: true, hasDash: true, hasDualForm: true, hasDebuff: true, hasConsumable: true }),
+        makeChar('咒术师', '求生者', '牵制', '猴头咒像（受击攒咒释放短暂麻痹）', { hasLongHair: true, hasDebuff: true, hasConsumable: true }),
+        makeChar('杂技演员', '求生者', '牵制', '三色爆弹（翻滚抛洒冻结、粘土、燃烧爆弹）', { hasHat: true, hasInstrument: true, hasDash: true, hasTeleport: true, hasDebuff: true, hasConsumable: true }),
+        makeChar('调酒师', '求生者', '牵制', '烈酒与多夫林（饮酒加速并在微醺中自动回血）', { hasLongHair: true, hasDash: true, hasConsumable: true }),
+        makeChar('昆虫学者', '求生者', '牵制', '虫群（驱使虫群滑行并封锁狭窄路口）', { hasMask: true, hasHat: true, hasLongHair: true, hasDash: true, hasDebuff: true, hasConsumable: true, hasSummon: true }),
+        makeChar('画家', '求生者', '牵制', '画板（记住容貌落画吸引监管者凝视驻足）', { hasHat: true, hasLongHair: true, hasInstrument: true, hasDebuff: true, hasConsumable: true, hasSummon: true }),
+        makeChar('玩具商', '求生者', '牵制', '弹射板车与滑翔翼（高空滑翔并可分享道具）', { hasHat: true, hasLongHair: true, hasDash: true, hasTeleport: true, hasConsumable: true, hasSummon: true }),
+        makeChar('病患', '求生者', '牵制', '钩爪（射出钩爪越过障碍物飞檐走壁）', { hasDash: true, hasTeleport: true, hasConsumable: true }),
+        makeChar('小说家', '求生者', '牵制', '白描与隐喻（短暂互换视角并拉开距离）', { hasInstrument: true, hasGlasses: true, hasDash: true, hasTeleport: true, hasDebuff: true, hasConsumable: true }),
+        makeChar('哭泣小丑', '求生者', '牵制', '火箭（骑乘火箭载人高速逃离或爆破击退）', { hasMask: true, hasHat: true, hasDash: true, hasConsumable: true, hasSummon: true }),
+        makeChar('“教授”', '求生者', '牵制', '硬化鳞片（格挡普通攻击并可分享给队友）', { hasLongHair: true, hasGlasses: true, hasConsumable: true }),
+        makeChar('古董商', '求生者', '牵制', '机关箫（击退监管者并使其短暂止戈无法出刀）', { hasLongHair: true, hasWeapon: true, hasInstrument: true, hasDash: true, hasDebuff: true, hasConsumable: true }),
+        makeChar('飞行家', '求生者', '牵制', '飞行背包（喷射悬空滑行跨越低矮地形）', { hasHat: true, hasGlasses: true, hasDash: true, hasTeleport: true, hasConsumable: true }),
+        makeChar('啦啦队员', '求生者', '牵制', '花球（爆发冲刺并激励队友重置冷却或回血）', { hasLongHair: true, hasInstrument: true, hasDash: true, hasDebuff: true, hasConsumable: true }),
+        makeChar('木偶师', '求生者', '牵制', '木偶“路易”（切换坚固木偶形态抵御伤害）', { hasDualForm: true, hasDebuff: true, hasConsumable: true, hasSummon: true }),
+        makeChar('火灾调查员', '求生者', '牵制', '充气气囊（部署气囊封路或放气弹开对手）', { hasHat: true, hasDash: true, hasConsumable: true, hasSummon: true }),
+        makeChar('气象学家', '求生者', '牵制', '天气瓶（调配强风、暖雨与雷暴多种天气）', { hasHat: true, hasLongHair: true, hasDash: true, hasDualForm: true, hasDebuff: true, hasConsumable: true }),
+        makeChar('弓箭手', '求生者', '牵制', '复合弓与箭矢（蓄力射击叠层撕裂与控制）', { hasHat: true, hasLongHair: true, hasWeapon: true, hasDebuff: true, hasConsumable: true }),
+        makeChar('斗牛士', '求生者', '牵制', '红布与披风（贴身闪避与灵巧位移博弈）', { hasHat: true, hasDash: true, hasConsumable: true }),
+        makeChar('默剧艺人', '求生者', '牵制', '无形障碍与哑剧（创造隐形交互与牵制空间）', { hasMask: true, hasHat: true, hasInstrument: true, hasConsumable: true, hasSummon: true }),
+        makeChar('“神童”', '求生者', '牵制', '天赋灵光（敏捷身法与灵活板窗周旋）', { hasDash: true, hasConsumable: true }),
+        makeChar('出版编辑', '求生者', '牵制', '手稿与校对笔（以笔锋“修订”并掌控追击节奏）', { hasLongHair: true, hasInstrument: true, hasGlasses: true, hasDebuff: true, hasConsumable: true }),
+
+        // --- 监管者 · 追击型 (12) ---
+        makeChar('小丑', '监管者', '追击', '火箭冲刺与推进器（拾取零件组装无限拉锯）', { isOG: true, hasMask: true, hasWeapon: true, hasDash: true, hasDebuff: true }),
+        makeChar('鹿头', '监管者', '追击', '链爪与陷阱（远距离将猎物强行拉回身边）', { isOG: true, hasMask: true, hasWeapon: true, hasDash: true, hasDebuff: true, hasSummon: true }),
+        makeChar('“杰克”', '监管者', '追击', '雾刃与隐身（隐没迷雾并挥出隔墙雾刃）', { isOG: true, hasMask: true, hasHat: true, hasWeapon: true, hasDash: true }),
+        makeChar('蜘蛛', '监管者', '追击', '蛛丝（喷吐蛛网层层减速并在丝上加速）', { isOG: true, hasMask: true, hasDash: true, hasDebuff: true }),
+        makeChar('红蝶', '监管者', '追击', '燕尾蝶与刹那生灭（双形态切换并瞬身逼近）', { isOG: true, hasLongHair: true, hasWeapon: true, hasDash: true, hasTeleport: true, hasDualForm: true, hasSummon: true }),
+        makeChar('爱哭鬼', '监管者', '追击', '安息松与怨灵（铺设加速道路并驱动怨灵拉击）', { hasMask: true, hasWeapon: true, hasDash: true, hasDebuff: true, hasSummon: true }),
+        makeChar('孽蜥', '监管者', '追击', '猎食之跃（高高跃起突破地形并发动坠击）', { hasWeapon: true, hasDash: true, hasTeleport: true }),
+        makeChar('红夫人', '监管者', '追击', '水镜（映出镜像实现无视地形的隔墙打击）', { hasLongHair: true, hasWeapon: true, hasDash: true, hasTeleport: true, hasSummon: true }),
+        makeChar('“噩梦”', '监管者', '追击', '渡鸦与窥探（释放渡鸦侦察传送并飞扑突击）', { hasMask: true, hasWeapon: true, hasDash: true, hasTeleport: true, hasDebuff: true, hasSummon: true }),
+        makeChar('守夜人', '监管者', '追击', '风域与风行（吸拽猎物并化疾风翻越板窗）', { hasMask: true, hasLongHair: true, hasWeapon: true, hasDash: true, hasTeleport: true, hasDualForm: true }),
+        makeChar('歌剧演员', '监管者', '追击', '暗影之跃（潜入墙体阴影间高速穿梭追击）', { hasLongHair: true, hasInstrument: true, hasDash: true, hasTeleport: true }),
+        makeChar('“愚人金”', '监管者', '追击', '矿镐与磁场（掷镐引爆障碍物磁场坍塌伤害）', { hasHat: true, hasWeapon: true, hasDash: true, hasDebuff: true }),
+
+        // --- 监管者 · 守椅型 (8) ---
+        makeChar('厂长', '监管者', '守椅', '傀儡与怨火（双线傀儡传火并协同守椅）', { isOG: true, hasWeapon: true, hasTeleport: true, hasSummon: true }),
+        makeChar('黄衣之主', '监管者', '守椅', '深渊触手（召唤触手封锁地形与守椅爆发）', { isOG: true, hasMask: true, hasDebuff: true, hasSummon: true }),
+        makeChar('26号守卫（邦邦）', '监管者', '守椅', '定时炸弹（连环爆炸封锁狂欢之椅救援）', { hasWeapon: true, hasSummon: true }),
+        makeChar('“使徒”', '监管者', '守椅', '爱之猫（释放猫咪定身并跃迁拉近收刀）', { hasWeapon: true, hasDash: true, hasTeleport: true, hasDebuff: true, hasSummon: true }),
+        makeChar('小提琴家', '监管者', '守椅', '弦乐与音符（隔墙拉弦减速并撕裂防线）', { hasLongHair: true, hasInstrument: true, hasTeleport: true, hasDebuff: true }),
+        makeChar('雕刻家', '监管者', '守椅', '雕像（指挥三类雕像夹击并合成高阶雕像）', { hasLongHair: true, hasWeapon: true, hasInstrument: true, hasSummon: true }),
+        makeChar('渔女', '监管者', '守椅', '水渊与鱼叉（围合水渊叠加湿气造成爆发伤害）', { hasLongHair: true, hasWeapon: true, hasDash: true, hasDebuff: true }),
+        makeChar('蜡像师', '监管者', '守椅', '蜡油（持续喷射凝固与灼烧双形态蜡油）', { hasDualForm: true, hasDebuff: true }),
+
+        // --- 监管者 · 控场型 (12) ---
+        makeChar('宿伞之魂', '监管者', '控场', '黑白无常之伞（抛伞全图传送并切换双魂形态）', { isOG: true, hasHat: true, hasLongHair: true, hasWeapon: true, hasDash: true, hasTeleport: true, hasDualForm: true, hasDebuff: true }),
+        makeChar('摄影师', '监管者', '控场', '照相机与相中世界（凝固镜像并折半伤害降速）', { isOG: true, hasLongHair: true, hasWeapon: true, hasInstrument: true, hasTeleport: true, hasDebuff: true, hasSummon: true }),
+        makeChar('疯眼', '监管者', '控场', '机关控制台（俯瞰全图划下机关墙宏观控场）', { hasWeapon: true, hasGlasses: true, hasSummon: true }),
+        makeChar('梦之女巫', '监管者', '控场', '信徒与寄生（隐匿虚空操控多名信徒多线运营）', { hasLongHair: true, hasWeapon: true, hasDash: true, hasTeleport: true, hasDebuff: true, hasSummon: true }),
+        makeChar('“博士”', '监管者', '控场', '动能冲击（不依赖狂欢之椅，以能量冲撞主宰节奏）', { hasMask: true, hasWeapon: true, hasDash: true, hasDualForm: true, hasDebuff: true }),
+        makeChar('破轮', '监管者', '控场', '车轮形态（高速碾压叠穿刺后引爆悲观收割）', { hasMask: true, hasDash: true, hasDualForm: true, hasDebuff: true }),
+        makeChar('“记录员”', '监管者', '控场', '宣判记录（记录并回放他人动作封锁密码机）', { hasGlasses: true, hasDebuff: true, hasSummon: true }),
+        makeChar('隐士', '监管者', '控场', '电磁极性（串联正负极性与密码机分担伤害）', { hasLongHair: true, hasWeapon: true, hasDash: true, hasTeleport: true, hasDualForm: true, hasDebuff: true }),
+        makeChar('时空之影', '监管者', '控场', '伊斯人与侵蚀度（异界意识多线游走叠加侵蚀）', { hasDash: true, hasTeleport: true, hasDebuff: true, hasSummon: true }),
+        makeChar('“跛脚羊”', '监管者', '控场', '笼牢（构筑奇异笼牢颠倒空间与距离）', { hasWeapon: true, hasDash: true, hasTeleport: true, hasSummon: true }),
+        makeChar('“喧嚣”', '监管者', '控场', '喧嚣马戏道具（华丽诡谲的马戏演出掌控节奏）', { hasMask: true, hasHat: true, hasInstrument: true, hasDash: true, hasDebuff: true, hasSummon: true }),
+        makeChar('杂货商', '监管者', '控场', '杂货与交易道具（利用资源交易机制瓦解防线）', { hasHat: true, hasDebuff: true, hasSummon: true })
+      ];
+
+      // =========================================================================
+      // 独立提问维度库（绝不把外观和技能合并在同一个问题里）
+      // =========================================================================
+      const QUESTIONS = [
+        // 基础阵营
+        { id: 'isSurvivor', cat: '基础阵营', text: 'Ta 属于【求生者】阵营吗？', test: function (c) { return c.isSurvivor; } },
+        { id: 'isOG', cat: '基础阵营', text: 'Ta 是【早期元老 / 老朋友】经典角色吗？', test: function (c) { return c.isOG; } },
+
+        // 定位偏好
+        { id: 'role_decoder', cat: '定位偏好', text: 'Ta 的主要定位是【破译型（修机位）】吗？', test: function (c) { return c.role === '破译'; } },
+        { id: 'role_rescuer', cat: '定位偏好', text: 'Ta 的主要定位是【救援型（救人位）】吗？', test: function (c) { return c.role === '救援'; } },
+        { id: 'role_support', cat: '定位偏好', text: 'Ta 的主要定位是【辅助型（保人/支援/OB）】吗？', test: function (c) { return c.role === '辅助'; } },
+        { id: 'role_kiter', cat: '定位偏好', text: 'Ta 的主要定位是【牵制型（溜鬼位）】吗？', test: function (c) { return c.role === '牵制'; } },
+        { id: 'role_chase', cat: '定位偏好', text: 'Ta 作为监管者的主要定位是【追击型】吗？', test: function (c) { return c.role === '追击'; } },
+        { id: 'role_camp', cat: '定位偏好', text: 'Ta 作为监管者的主要定位是【守椅型】吗？', test: function (c) { return c.role === '守椅'; } },
+        { id: 'role_control', cat: '定位偏好', text: 'Ta 作为监管者的主要定位是【控场型 / 机制型】吗？', test: function (c) { return c.role === '控场'; } },
+
+        // 外观特征（各自独立提问）
+        { id: 'hasMask', cat: '外观特征', text: 'Ta 的经典原皮有【戴面具或头套】吗？', test: function (c) { return c.hasMask; } },
+        { id: 'hasHat', cat: '外观特征', text: 'Ta 的经典原皮有【戴帽子】吗？', test: function (c) { return c.hasHat; } },
+        { id: 'hasLongHair', cat: '外观特征', text: 'Ta 的经典原皮是【长发】造型吗？', test: function (c) { return c.hasLongHair; } },
+        { id: 'hasWeapon', cat: '外观特征', text: 'Ta 手里拿着【冷兵器或其他武器】吗？', test: function (c) { return c.hasWeapon; } },
+        { id: 'hasInstrument', cat: '外观特征', text: 'Ta 手里持有【乐器或艺术工具】吗？', test: function (c) { return c.hasInstrument; } },
+        { id: 'hasGlasses', cat: '外观特征', text: 'Ta 有【戴眼镜或蒙眼】吗？', test: function (c) { return c.hasGlasses; } },
+
+        // 技能机制（各自独立提问）
+        { id: 'hasDash', cat: '技能机制', text: 'Ta 拥有【位移或冲刺】能力吗？', test: function (c) { return c.hasDash; } },
+        { id: 'hasTeleport', cat: '技能机制', text: 'Ta 能够【穿墙、传送或跨地形】吗？', test: function (c) { return c.hasTeleport; } },
+        { id: 'hasDualForm', cat: '技能机制', text: 'Ta 拥有【双形态或切换形态】机制吗？', test: function (c) { return c.hasDualForm; } },
+        { id: 'hasDebuff', cat: '技能机制', text: 'Ta 拥有【Debuff、叠层或印记】机制吗？', test: function (c) { return c.hasDebuff; } },
+        { id: 'hasConsumable', cat: '技能机制', text: 'Ta 开局就【自带可消耗或可切换的专属道具】吗？', test: function (c) { return c.hasConsumable; } },
+        { id: 'hasSummon', cat: '技能机制', text: 'Ta 拥有【召唤物、分身或随从】吗？', test: function (c) { return c.hasSummon; } }
+      ];
+
+      // 应用状态
+      const state = {
+        view: 'home', // 'home' | 'quiz' | 'result' | 'codex'
+        candidates: CHARACTERS.slice(),
+        askedIds: {},
+        history: [],
+        currentQ: null,
+        excludedNames: {},
+        showPool: false,
+        codexFilter: 'ALL' // 'ALL' | '求生者' | '监管者'
+      };
+
+      const appEl = document.getElementById('app');
+
+      function cloneAsked(obj) {
+        const copy = {};
+        for (const k in obj) {
+          if (Object.prototype.hasOwnProperty.call(obj, k)) copy[k] = obj[k];
+        }
+        return copy;
+      }
+
+      // 挑选最接近 50/50 切分的下一个独立问题
+      function pickNextQuestion() {
+        const pool = state.candidates;
+
+        if (pool.length <= 1) {
+          state.view = 'result';
+          return;
+        }
+
+        // 严格剩余 2 人时开启终局 B 模式：直接提问其中一位独有的手持物/核心机制
+        if (pool.length === 2) {
+          const target = pool.find(function (c) { return !state.askedIds['item_' + c.name]; }) || pool[0];
+          state.currentQ = {
+            id: 'item_' + target.name,
+            cat: '终局手持物',
+            text: 'Ta 的专属手持物/核心机制是『' + target.item + '』吗？',
+            test: function (c) { return c.name === target.name; }
+          };
+          return;
+        }
+
+        // 首问固定区分阵营
+        if (Object.keys(state.askedIds).length === 0) {
+          state.currentQ = QUESTIONS[0];
+          return;
+        }
+
+        let bestQ = null;
+        let bestDiff = Infinity;
+
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const q = QUESTIONS[i];
+          if (state.askedIds[q.id]) continue;
+
+          let yesCount = 0;
+          let noCount = 0;
+          for (let j = 0; j < pool.length; j++) {
+            if (q.test(pool[j])) yesCount++;
+            else noCount++;
+          }
+
+          if (yesCount === 0 || noCount === 0) continue;
+
+          const diff = Math.abs(yesCount - noCount);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            bestQ = q;
+          }
+        }
+
+        if (bestQ) {
+          state.currentQ = bestQ;
+        } else {
+          // 所有独立维度均已区分完毕仍余多人时，逐一用专属手持物提问
+          const fallback = pool.find(function (c) { return !state.askedIds['item_' + c.name]; });
+          if (fallback) {
+            state.currentQ = {
+              id: 'item_' + fallback.name,
+              cat: '终局手持物',
+              text: 'Ta 的专属手持物/核心机制是『' + fallback.item + '』吗？',
+              test: function (c) { return c.name === fallback.name; }
+            };
+          } else {
+            state.view = 'result';
+          }
+        }
+      }
+
+      function startGame() {
+        state.candidates = CHARACTERS.slice();
+        state.askedIds = {};
+        state.history = [];
+        state.excludedNames = {};
+        state.showPool = false;
+        state.view = 'quiz';
+        pickNextQuestion();
+        render();
+      }
+
+      function handleAnswer(choice) {
+        if (!state.currentQ) return;
+
+        state.history.push({
+          candidates: state.candidates.slice(),
+          askedIds: cloneAsked(state.askedIds),
+          currentQ: state.currentQ
+        });
+
+        const q = state.currentQ;
+        state.askedIds[q.id] = true;
+
+        if (choice === 'yes') {
+          state.candidates = state.candidates.filter(function (c) { return q.test(c); });
+        } else if (choice === 'no') {
+          state.candidates = state.candidates.filter(function (c) { return !q.test(c); });
+        }
+
+        if (state.candidates.length === 0) {
+          const prev = state.history.pop();
+          state.candidates = prev ? prev.candidates : CHARACTERS.slice();
+          state.view = 'result';
+        } else if (state.candidates.length === 1) {
+          state.view = 'result';
+        } else {
+          pickNextQuestion();
+        }
+        render();
+      }
+
+      function undoLast() {
+        if (state.history.length === 0) return;
+        const prev = state.history.pop();
+        state.candidates = prev.candidates;
+        state.askedIds = prev.askedIds;
+        state.currentQ = prev.currentQ;
+        state.view = 'quiz';
+        render();
+      }
+
+      function rejectWinner(name) {
+        state.excludedNames[name] = true;
+        state.candidates = state.candidates.filter(function (c) { return c.name !== name; });
+        if (state.candidates.length === 0) {
+          state.candidates = CHARACTERS.filter(function (c) { return !state.excludedNames[c.name]; });
+          state.askedIds = {};
+          state.history = [];
+        }
+        state.view = 'quiz';
+        pickNextQuestion();
+        render();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // 渲染路由
+      function render() {
+        if (state.view === 'home') renderHome();
+        else if (state.view === 'quiz') renderQuiz();
+        else if (state.view === 'result') renderResult();
+        else if (state.view === 'codex') renderCodex();
+      }
+
+      function renderHome() {
+        const sCount = CHARACTERS.filter(function (c) { return c.isSurvivor; }).length;
+        const hCount = CHARACTERS.length - sCount;
+
+        appEl.innerHTML =
+          '<div class="card text-center">' +
+            '<div class="corner corner-tl"></div>' +
+            '<div class="corner corner-tr"></div>' +
+            '<div class="corner corner-bl"></div>' +
+            '<div class="corner corner-br"></div>' +
+            '<div class="seal seal-lg">V</div>' +
+            '<div class="subtitle-tag">欧利蒂丝庄园 · 智能推理手账</div>' +
+            '<h1 class="title-lg">《第五人格》本命角色智能猜心机</h1>' +
+            '<div class="divider"></div>' +
+            '<p class="desc">' +
+              '在心中悄悄选定一位<strong>求生者</strong>或<strong>监管者</strong>（已完整收录 <strong>' + CHARACTERS.length + '</strong> 位角色：求生者 ' + sCount + ' 位 / 监管者 ' + hCount + ' 位）。<br>' +
+              '我们将通过独立拆分的<strong>外观特征</strong>与<strong>技能机制</strong>问题一步步对半推理，并在仅剩最后 2 位角色时开启<strong>终局手持物锁定</strong>！' +
+            '</p>' +
+            '<div class="btn-row">' +
+              '<button type="button" class="btn btn-crimson" id="btn-start">开始猜心</button>' +
+              '<button type="button" class="btn btn-ink" id="btn-codex">全角色图鉴</button>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('btn-start').addEventListener('click', startGame);
+        document.getElementById('btn-codex').addEventListener('click', function () {
+          state.view = 'codex';
+          render();
+        });
+      }
+
+      function renderQuiz() {
+        const q = state.currentQ;
+        const askedNum = state.history.length + 1;
+        const poolCount = state.candidates.length;
+        const isFinalTwo = poolCount === 2;
+        const pct = Math.min(100, Math.max(4, Math.round(((CHARACTERS.length - poolCount) / (CHARACTERS.length - 1)) * 100)));
+
+        const poolChips = state.candidates.map(function (c) {
+          const cls = c.isSurvivor ? 'chip chip-s' : 'chip chip-h';
+          return '<span class="' + cls + '">' + escapeHtml(c.name) + ' · ' + escapeHtml(c.faction) + ' · ' + escapeHtml(c.role) + '</span>';
+        }).join('');
+
+        appEl.innerHTML =
+          '<div class="card">' +
+            '<div class="corner corner-tl"></div>' +
+            '<div class="corner corner-tr"></div>' +
+            '<div class="corner corner-bl"></div>' +
+            '<div class="corner corner-br"></div>' +
+
+            '<div class="status-bar">' +
+              '<div class="badges">' +
+                '<span class="badge badge-dark">第 ' + askedNum + ' 问</span>' +
+                '<span class="badge badge-cat">' + escapeHtml(q ? q.cat : '推理中') + '</span>' +
+                (isFinalTwo ? '<span class="badge badge-final">✦ 终局锁定 · 最后二选一 ✦</span>' : '') +
+              '</div>' +
+              '<span>剩余候选：' + poolCount + ' 人</span>' +
+            '</div>' +
+
+            '<div class="progress-track">' +
+              '<div class="progress-fill" style="width:' + pct + '%;"></div>' +
+            '</div>' +
+
+            (isFinalTwo
+              ? '<div class="final-banner">迷雾即将散尽！目前仅剩最后 2 位候选角色，请作答这关键一问以揭晓真相。</div>'
+              : '') +
+
+            '<div class="question-box">' +
+              '<h2 class="question-text">' + escapeHtml(q ? q.text : '正在锁定线索…') + '</h2>' +
+            '</div>' +
+
+            '<div class="answer-grid">' +
+              '<button type="button" class="btn btn-crimson" id="btn-yes">是</button>' +
+              '<button type="button" class="btn btn-ink" id="btn-no">不是</button>' +
+              '<button type="button" class="btn btn-gold" id="btn-unknown">不确定 / 没注意</button>' +
+              '<button type="button" class="btn btn-ink" id="btn-undo"' + (state.history.length === 0 ? ' disabled' : '') + '>返回上一题</button>' +
+            '</div>' +
+
+            '<div class="drawer-wrap">' +
+              '<button type="button" class="drawer-toggle" id="btn-toggle-pool">' +
+                '<span>查看当前可能的角色（' + poolCount + '人）</span>' +
+                '<span id="pool-arrow">' + (state.showPool ? '▲' : '▼') + '</span>' +
+              '</button>' +
+              '<div id="pool-content" class="drawer-content' + (state.showPool ? '' : ' hidden') + '">' +
+                poolChips +
+              '</div>' +
+            '</div>' +
+
+            '<div class="text-center" style="margin-top:16px;">' +
+              '<button type="button" class="link-btn" id="btn-restart-quiz">重新开始</button>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('btn-yes').addEventListener('click', function () { handleAnswer('yes'); });
+        document.getElementById('btn-no').addEventListener('click', function () { handleAnswer('no'); });
+        document.getElementById('btn-unknown').addEventListener('click', function () { handleAnswer('unknown'); });
+        document.getElementById('btn-undo').addEventListener('click', undoLast);
+        document.getElementById('btn-restart-quiz').addEventListener('click', startGame);
+        document.getElementById('btn-toggle-pool').addEventListener('click', function () {
+          state.showPool = !state.showPool;
+          document.getElementById('pool-content').classList.toggle('hidden', !state.showPool);
+          document.getElementById('pool-arrow').textContent = state.showPool ? '▲' : '▼';
+        });
+      }
+
+      function renderResult() {
+        const winner = state.candidates[0] || CHARACTERS[0];
+
+        appEl.innerHTML =
+          '<div class="card text-center">' +
+            '<div class="corner corner-tl"></div>' +
+            '<div class="corner corner-tr"></div>' +
+            '<div class="corner corner-bl"></div>' +
+            '<div class="corner corner-br"></div>' +
+            '<div class="seal seal-lg">V</div>' +
+            '<div class="subtitle-tag">推理完成 · 你的本命角色是</div>' +
+            '<h1 class="result-name">' + escapeHtml(winner.name) + '</h1>' +
+            '<div class="badges" style="justify-content:center; margin-bottom:10px;">' +
+              '<span class="badge badge-dark">' + escapeHtml(winner.faction) + '</span>' +
+              '<span class="badge badge-final">' + escapeHtml(winner.role) + '型</span>' +
+            '</div>' +
+            '<div class="item-card">' +
+              '<div class="item-card-title">专属手持物 / 核心机制</div>' +
+              '<div>' + escapeHtml(winner.item) + '</div>' +
+            '</div>' +
+            '<div class="divider"></div>' +
+            '<div class="btn-row">' +
+              '<button type="button" class="btn btn-crimson" id="btn-win">猜对了！</button>' +
+              '<button type="button" class="btn btn-ink" id="btn-reject">不对，排除并继续猜</button>' +
+              '<button type="button" class="btn btn-gold" id="btn-restart-result">重新开始</button>' +
+            '</div>' +
+            '<div id="win-notice" class="win-notice hidden">太棒了！庄园档案已精准锁定你的本命角色～</div>' +
+          '</div>';
+
+        document.getElementById('btn-win').addEventListener('click', function () {
+          document.getElementById('win-notice').classList.remove('hidden');
+        });
+        document.getElementById('btn-reject').addEventListener('click', function () {
+          rejectWinner(winner.name);
+        });
+        document.getElementById('btn-restart-result').addEventListener('click', startGame);
+      }
+
+      function renderCodex() {
+        const filtered = CHARACTERS.filter(function (c) {
+          if (state.codexFilter === 'ALL') return true;
+          return c.faction === state.codexFilter;
+        });
+
+        const cardsHtml = filtered.map(function (c) {
+          const roleBg = c.isSurvivor ? 'background:#efe0be;color:#4a3317;' : 'background:#f2d4d4;color:#6e1717;';
+          return (
+            '<div class="codex-item">' +
+              '<div class="codex-item-top">' +
+                '<span class="codex-name">' + escapeHtml(c.name) + '</span>' +
+                '<span class="codex-role" style="' + roleBg + '">' + escapeHtml(c.faction) + '·' + escapeHtml(c.role) + '</span>' +
+              '</div>' +
+              '<div class="codex-item-desc">' + escapeHtml(c.item) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        appEl.innerHTML =
+          '<div class="card">' +
+            '<div class="corner corner-tl"></div>' +
+            '<div class="corner corner-tr"></div>' +
+            '<div class="corner corner-bl"></div>' +
+            '<div class="corner corner-br"></div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">' +
+              '<div>' +
+                '<h2 style="font-size:24px;color:#21160f;">全角色图鉴档案</h2>' +
+                '<div style="font-size:13px;color:#5c4632;">当前展示 ' + filtered.length + ' / ' + CHARACTERS.length + ' 位角色</div>' +
+              '</div>' +
+              '<button type="button" class="btn btn-ink" id="btn-codex-back" style="padding:8px 18px;font-size:13px;">返回首页</button>' +
+            '</div>' +
+            '<div class="filter-row">' +
+              '<button type="button" class="filter-btn' + (state.codexFilter === 'ALL' ? ' active' : '') + '" data-filter="ALL">全部</button>' +
+              '<button type="button" class="filter-btn' + (state.codexFilter === '求生者' ? ' active' : '') + '" data-filter="求生者">求生者</button>' +
+              '<button type="button" class="filter-btn' + (state.codexFilter === '监管者' ? ' active' : '') + '" data-filter="监管者">监管者</button>' +
+            '</div>' +
+            '<div class="codex-grid">' + cardsHtml + '</div>' +
+          '</div>';
+
+        document.getElementById('btn-codex-back').addEventListener('click', function () {
+          state.view = 'home';
+          render();
+        });
+
+        const filterBtns = appEl.querySelectorAll('.filter-btn');
+        for (let i = 0; i < filterBtns.length; i++) {
+          filterBtns[i].addEventListener('click', function () {
+            state.codexFilter = this.getAttribute('data-filter');
+            render();
+          });
+        }
+      }
+
+      // 绑定页眉固定事件
+      document.getElementById('btn-brand-home').addEventListener('click', function () {
+        state.view = 'home';
+        render();
+      });
+      document.getElementById('btn-header-codex').addEventListener('click', function () {
+        state.view = 'codex';
+        render();
+      });
+
+      // 打开即刻渲染首页
+      render();
+    })();
+  </script>
+</body>
+</html>
+```
